@@ -659,6 +659,21 @@ class Query
         $this->reset();
         return $res;
     }
+    
+    /**
+     * A general command to query a query string, and support parameters
+     *
+     * @param string  $sql Query string
+     *  
+     * @return bool $res Return true if the query run successfully
+     */ 
+    public function run(string $sql)
+    { 
+        $this->query = $this->prefix($sql);
+        $res = $this->db->query($this->query, $this->getValue());
+        $this->reset();
+        return $res;
+    }
 
     /**
      * A general command to execute a query string
